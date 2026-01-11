@@ -83,9 +83,14 @@ function ShoppingCheckout() {
         console.log("Redirecting to PayPal:", data.payload.approvalURL);
         window.location.href = data.payload.approvalURL;
       } else {
-        console.log("Order failed or no approval URL");
+        console.log("Order failed or no approval URL", data?.payload);
+        toast.error(data?.payload?.message || "Failed to initiate PayPal payment. Please try again.");
         setIsPaymentStart(false);
       }
+    }).catch((error) => {
+      console.error("Error creating order:", error);
+      toast.error("Error creating order. Please try again.");
+      setIsPaymentStart(false);
     });
   }
 

@@ -9,7 +9,7 @@ function AdminHeader({ setOpen }) {
   const  navigate=useNavigate();
    
    function handleLogout() {
-     dispatch(logOutUser());
+     dispatch(resetTokenAndCredentials());
     sessionStorage.clear();
     navigate("/auth/login");
    }

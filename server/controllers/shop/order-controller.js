@@ -29,12 +29,9 @@ const createOrder = async (req, res) => {
     });
 
     if (existingPendingOrder) {
-      return res.status(200).json({
-        success: true,
-        message: "Pending order already exists",
-        orderId: existingPendingOrder._id,
-        approvalURL: null,
-      });
+      // Delete the old pending order to allow a fresh payment attempt
+      console.log("Deleting existing pending order:", existingPendingOrder._id);
+      await Order.findByIdAndDelete(existingPendingOrder._id);
     }
 
     const create_payment_json = {
@@ -68,10 +65,10 @@ const createOrder = async (req, res) => {
 
     paypal.payment.create(create_payment_json, async (error, paymentInfo) => {
       if (error) {
-        console.log(error);
+        console.log("PayPal Error:", error);
         return res.status(500).json({
           success: false,
-          message: "Error while creating paypal payment",
+          message: "Error while creating paypal payment: " + (error.message || JSON.stringify(error)),
         });
       } else {
         const newlyCreatedOrder = new Order({
@@ -113,50 +110,56 @@ const createOrder = async (req, res) => {
 const capturePayment = async (req, res) => {
   try {
     const { paymentId, payerId, orderId } = req.body;
+    console.log("Capturing payment:", { paymentId, payerId, orderId });
+    
     let order = await Order.findById(orderId);
     if (!order) {
+      console.log("Order not found:", orderId);
       return res.status(404).json({
         success: false,
         message: "Order can not be found",
       });
     }
+    console.log("Order found, updating payment status...");
+    
     order.paymentStatus = "paid";
     order.orderStatus = "confirmed";
     order.paymentId = paymentId;
     order.payerId = payerId;
     order.orderUpdateDate = new Date();
 
-
     for(let item of order.cartItems){
       let product=await Product.findById(item.productId);
 
       if(!product){
+        console.log("Product not found:", item.productId);
         return res.status(404).json({
           success:false,
-          message:`Not enough stock for this product ${product.title}`,
+          message:`Product not found ${item.productId}`,
         })
       }
-       product.totalStock -= item.quantity;
+      console.log(`Reducing stock for ${product.title} by ${item.quantity}`);
+      product.totalStock -= item.quantity;
       await product.save();
-    
     }
-
-   
 
     const getCartId = order.cartId;
     await Cart.findByIdAndDelete(getCartId);
 
     await order.save();
+    console.log("Order saved successfully:", order._id);
+    
     res.status(200).json({
       success: true,
       message: "Order confirmed",
       data: order,
     });
   } catch (e) {
-    console.log(e);
+    console.log("Error in capturePayment:", e);
     res.status(500).json({
       success: false,
       message: "Some error occurred!",
+      error: e.message,
     });
   }
 };

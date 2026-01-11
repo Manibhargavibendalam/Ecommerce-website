@@ -70,7 +70,9 @@ Ecommerce-website/
 
 1️⃣ Clone the Repository
 git clone https://github.com/Manibhargavibendalam/Ecommerce-website.git
+
 cd Ecommerce-website
+
 
 
 2️⃣ Install Dependencies

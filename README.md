@@ -1,180 +1,131 @@
-🛒 Ecommerce Website – MERN Stack Web App
+# 🛒 Ecommerce Website – MERN Stack Web App
 
-Ecommerce Website is a full-stack, responsive, and user-friendly e-commerce web application built with React + Vite for frontend, Node.js + Express for backend, and MongoDB as the database.
-It allows users to browse products, manage their cart, and complete purchases seamlessly using PayPal — anytime, anywhere.
+Ecommerce Website is a full-stack, responsive, and user-friendly e-commerce web application built with React + Vite for the frontend, Node.js + Express for the backend, and MongoDB as the database. It allows users to browse products, manage their cart, and complete purchases using PayPal.
 
-🚀 Features
+Live Demo: https://ecommerce-website-1-dfk2.onrender.com
 
-🧭 User-friendly UI with clean navigation
+## 🚀 Features
 
-🛍️ Browse products with detailed information
+- User-friendly UI with clean navigation
+- Browse products with detailed information
+- Add, remove, and manage items in the shopping cart
+- Secure checkout with PayPal integration
+- Search products easily
+- Modular frontend component structure
+- Responsive design for mobile, tablet, and desktop
+- Backend APIs for full CRUD operations
+- Optional authentication for users (if implemented)
 
-📦 Add, remove, and manage items in the shopping cart
+## 🧰 Tech Stack
 
-💳 Secure checkout and PayPal payment integration
+### Frontend
+- React.js + Vite
+- React Router DOM (Client-side routing)
+- Tailwind CSS (Optional styling library)
 
-🔍 Search products easily
+### Backend
+- Node.js + Express.js
+- RESTful APIs
 
-⚙️ Modular frontend component structure
+### Database
+- MongoDB
 
-🎨 Styled with CSS (custom or library styles)
+### Payment Gateway
+- PayPal
 
-🔄 Responsive design for mobile, tablet, and desktop
+## 📂 Project Structure
 
-🛠️ Backend APIs for full CRUD operations
-
-🔒 Optional authentication for users (if implemented)
-
-🧰 Tech Stack
-
-💻 Frontend
-
- -React.js + Vite
-
- -React Router DOM (Client-side routing)
-
- -Tailwind CSS (Optional styling library)
-
-
-🛠️ Backend
-
- -Node.js + Express.js
-
- -RESTful APIs
-
-🗄️ Database
-
-  -MongoDB
-
-💳 Payment Gateway
-
- -PayPal integration
-
-🚀 Deployment
-
- -Render (Frontend & Backend)
-
- 📂 Project Structure
- 
 Ecommerce-website/
 
 ├── client/        # React + Vite frontend
-
 ├── server/        # Node.js + Express backend
-
 ├── README.md
-
 └── package.json
 
-🚀 Getting Started (Run Locally)
+## 🚀 Getting Started (Run Locally)
 
-1️⃣ Clone the Repository
+1. Clone the repository
+
+```bash
 git clone https://github.com/Manibhargavibendalam/Ecommerce-website.git
-
 cd Ecommerce-website
+```
 
-
-
-2️⃣ Install Dependencies
-
+2. Install dependencies
 
 Backend
 
- -cd server
-
-
- 
- -npm install
-
+```bash
+cd server
+npm install
+```
 
 Frontend
 
- -cd ../client
+```bash
+cd ../client
+npm install
+```
 
- 
- -npm install
- 
+3. Environment variables
 
-3️⃣ Environment Variables
+Create a `.env` file inside the `server` folder:
 
-Create a .env file inside the server folder:
-
-
- PORT=5000
- 
+```
+PORT=5000
 MONGO_URI=your_mongodb_connection_string
-
 PAYPAL_CLIENT_ID=your_paypal_client_id
+```
 
+(Optional) Client `.env`:
 
-
-(Optional) Client .env:
-
-
+```
 VITE_API_BASE_URL=http://localhost:5000
+```
 
-
-4️⃣ Run the Application
+4. Run the application
 
 Start backend:
 
- -cd server
-
- 
- -npm start
- 
-
+```bash
+cd server
+npm start
+```
 
 Start frontend:
- 
- -cd ../client
 
- 
- -npm run dev
- 
+```bash
+cd ../client
+npm run dev
+```
 
+Open your browser: http://localhost:5173
 
-Open browser:
+## ⚛️ React Concepts & Hooks Used
 
-  http://localhost:5173
+- `useState()` – Local state management
+- `useEffect()` – Side effects & lifecycle handling
+- Modular components for reusability
+- Client-side routing with React Router DOM
 
+## ⚡ Performance Optimization
 
+- Code splitting to reduce initial load times
+- Lazy loading to load components on demand
+- Optimized API calls to reduce unnecessary network requests
+- Responsive and optimized images
 
-⚛️ React Concepts & Hooks Used
+## 🧪 Testing
 
- -useState() – Local state management
+- React Testing Library & Jest (Optional setup)
+- Unit and integration testing for components and API calls
 
- -useEffect() – Side effects & lifecycle handling
+## 🙋‍♀️ Author
 
-Modular components for reusability
+Manibhargavi Bendalam
 
- -Client-side routing with React Router DOM
+- 🎓 B.Tech (CSE) Student
+- 💻 Aspiring Software Engineer
 
-⚡ Performance Optimization
-
- Code Splitting – Reduce initial load times
-
- Lazy Loading – Load components on demand
-
- Optimized API calls – Reduce unnecessary network requests
-
- Responsive and optimized images
-
-
-
-🧪 Testing
-
- React Testing Library & Jest (Optional setup)
-
- Unit and integration testing for components and API calls
-
-🙋‍♀️ Author
-
- Manibhargavi Bendalam
-
- 🎓 B.Tech (CSE) Student
- 💻 Aspiring Software Engineer
-
-GitHub: https://github.com/Manibhargavibendalam
-
-LinkedIn: https://www.linkedin.com/in/mani-bhargavi-bendalam-b49125230/
+- GitHub: https://github.com/Manibhargavibendalam
+- LinkedIn: https://www.linkedin.com/in/mani-bhargavi-bendalam-b49125230/
